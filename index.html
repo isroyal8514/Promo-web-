@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta Promo 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.4) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px 25px 0 0;
+            padding: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .sync-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #10b981;
+            margin-left: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            border: 2px solid transparent;
+            padding: 12px 24px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-admin.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: white;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 0 0 25px 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid #e5e7eb;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .login-box input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 17px;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 0 0 25px 25px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .admin-panel {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 100%);
+            backdrop-filter: blur(10px);
+            border: 4px solid #667eea;
+            border-radius: 0 0 25px 25px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .admin-panel h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .admin-section {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .admin-section label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .admin-section input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .admin-section input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .flex-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .btn-green:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-gray {
+            background: #e5e7eb;
+            color: #333;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .btn-gray:hover {
+            background: #d1d5db;
+        }
+
+        .btn-blue {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            flex: 1;
+            transition: all 0.3s;
+        }
+
+        .btn-blue:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .option-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .option-item:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-reset {
+            width: 100%;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 17px;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .btn-reset:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .question-title {
+            font-size: 28px;
+            font-weight: 800;
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .option-btn {
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 15px;
+            border: 3px solid #e5e7eb;
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 700;
+            text-align: left;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option-btn:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+
+        .option-btn.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #f0f4ff, #e8eeff);
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .option-btn.voted {
+            cursor: default;
+            border-color: #10b981;
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #059669;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .option-btn.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .radio-circle {
+            width: 26px;
+            height: 26px;
+            border: 3px solid #d1d5db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .option-btn.selected .radio-circle {
+            border-color: #667eea;
+        }
+
+        .option-btn.voted .radio-circle {
+            border-color: #10b981;
+        }
+
+        .radio-dot {
+            width: 14px;
+            height: 14px;
+            background: #667eea;
+            border-radius: 50%;
+            display: none;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .option-btn.selected .radio-dot,
+        .option-btn.voted .radio-dot {
+            display: block;
+        }
+
+        .option-btn.voted .radio-dot {
+            background: #10b981;
+        }
+
+        .btn-vote {
+            width: 100%;
+            padding: 20px;
+            background: #d1d5db;
+            color: #9ca3af;
+            border: none;
+            border-radius: 15px;
+            font-size: 19px;
+            font-weight: 800;
+            cursor: not-allowed;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .btn-vote.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-vote.active:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 25px;
+            border: 3px solid #10b981;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-message h3 {
+            color: #059669;
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .success-message p {
+            color: #047857;
+            font-weight: 600;
+        }
+
+        .results-box {
+            background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 35px;
+            border: 3px solid #e5e7eb;
+        }
+
+        .results-box h3 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #1f2937;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .podium-container {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            min-height: 300px;
+        }
+
+        .podium-item {
+            flex: 1;
+            max-width: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: riseUp 0.8s ease;
+        }
+
+        @keyframes riseUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .podium-bar {
+            width: 100%;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 20px 10px;
+            position: relative;
+            box-shadow: 0 -5px 20px rgba(102, 126, 234, 0.3);
+            transition: all 0.5s ease;
+        }
+
+        .podium-item.first .podium-bar {
+            background: linear-gradient(180deg, #fbbf24, #f59e0b);
+            box-shadow: 0 -5px 30px rgba(251, 191, 36, 0.5);
+        }
+
+        .podium-item.second .podium-bar {
+            background: linear-gradient(180deg, #e5e7eb, #9ca3af);
+            box-shadow: 0 -5px 25px rgba(156, 163, 175, 0.4);
+        }
+
+        .podium-item.third .podium-bar {
+            background: linear-gradient(180deg, #fb923c, #f97316);
+            box-shadow: 0 -5px 20px rgba(251, 146, 60, 0.4);
+        }
+
+        .podium-crown {
+            font-size: 40px;
+            margin-bottom: 10px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .podium-percentage {
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .podium-votes {
+            font-size: 13px;
+            color: rgba(255,255,255,0.9);
+            font-weight: 600;
+        }
+
+        .podium-name {
+            margin-top: 15px;
+            font-weight: 700;
+            color: #1f2937;
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.3;
+            padding: 0 5px;
+        }
+
+        .podium-item.first .podium-name {
+            color: #f59e0b;
+            font-size: 17px;
+        }
+
+        .total-votes {
+            text-align: center;
+            margin-top: 25px;
+            font-weight: 700;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 18px;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .admin-stats {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .admin-stats h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f0f4ff, #e8eeff);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #667eea;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #6b7280;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .edit-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-edit {
+            background: none;
+            border: none;
+            color: #3b82f6;
+            cursor: pointer;
+            font-weight: 700;
+            text-decoration: underline;
+            font-size: 14px;
+        }
+
+        .btn-edit:hover {
+            color: #2563eb;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .question-title {
+                font-size: 22px;
+            }
+
+            .main-content, .admin-panel {
+                padding: 25px;
+            }
+
+            .stat-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .podium-container {
+                gap: 10px;
+                min-height: 250px;
+            }
+
+            .podium-percentage {
+                font-size: 22px;
+            }
+
+            .podium-crown {
+                font-size: 30px;
+            }
+
+            .podium-name {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Promo 2026 <span class="sync-indicator" id="syncIndicator"></span></h1>
+            <button class="btn-admin" id="btnAdmin" onclick="toggleAdmin()">
+                <span id="adminText">🔒 Admin</span>
+            </button>
+        </div>
+
+        <div class="login-box" id="loginBox" style="display: none;">
+            <input type="password" id="passwordInput" placeholder="Contraseña de administrador" onkeypress="if(event.key==='Enter') loginAdmin()">
+            <button class="btn-login" onclick="loginAdmin()">🔓 Entrar como Admin</button>
+        </div>
+
+        <div class="admin-panel" id="adminPanel" style="display: none;">
+            <h2>⚙️ Panel de Administración</h2>
+
+            <div class="admin-stats">
+                <h3>📊 Estadísticas en Tiempo Real</h3>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="adminTotalVotes">0</div>
+                        <div class="stat-label">Votos Totales</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="adminTotalOptions">0</div>
+                        <div class="stat-label">Opciones</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="adminWinnerVotes">0</div>
+                        <div class="stat-label">Votos Líder</div>
+                    </div>
+                </div>
+                <div id="adminResults"></div>
+            </div>
+
+            <div class="admin-section">
+                <label>📝 Pregunta Principal:</label>
+                <div id="questionDisplay" class="edit-question">
+                    <span id="currentQuestion"></span>
+                    <button class="btn-edit" onclick="editQuestion()">✏️ Editar</button>
+                </div>
+                <div id="questionEdit" style="display: none;">
+                    <input type="text" id="newQuestionInput" placeholder="Nueva pregunta">
+                    <div class="flex-buttons">
+                        <button class="btn-green" onclick="saveQuestion()">✓ Guardar</button>
+                        <button class="btn-gray" onclick="cancelEditQuestion()">✕ Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <label>➕ Agregar Nueva Opción:</label>
+                <input type="text" id="newOptionInput" placeholder="Nombre de la opción" onkeypress="if(event.key==='Enter') addOption()">
+                <div class="flex-buttons">
+                    <button class="btn-blue" onclick="addOption()">➕ Agregar Opción</button>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <label>📋 Opciones Actuales:</label>
+                <div id="optionsList"></div>
+            </div>
+
+            <button class="btn-reset" onclick="resetPoll()">🔄 Reiniciar Encuesta Completa</button>
+        </div>
+
+        <div class="main-content" id="voteArea">
+            <div class="loading" id="loadingIndicator">
+                ⏳ Cargando encuesta...
+            </div>
+            
+            <div id="voteContent" style="display: none;">
+                <h2 class="question-title" id="voteQuestion"></h2>
+
+                <div class="success-message" id="successMessage" style="display: none;">
+                    <h3>✓ ¡Tu voto ha sido registrado!</h3>
+                    <p>Gracias por participar en la encuesta</p>
+                </div>
+
+                <div id="voteOptions"></div>
+
+                <button class="btn-vote" id="btnVote" onclick="submitVote()">✓ Confirmar mi Voto</button>
+
+                <div class="results-box" id="resultsBox" style="display: none;">
+                    <h3>📊 Resultados en Tiempo Real</h3>
+                    <div class="podium-container" id="podiumContainer"></div>
+                    <div class="total-votes" id="totalVotes"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            🎓 Sistema de Votación Promo 2026 - Sincronizado en la Nube
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getDatabase, ref, set, get, onValue, remove } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+        // Configuración de Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyBEDYCTiMnmy8IjgAkrTPlqB2VQto4E4qo",
+            authDomain: "encuesta-promo-2026.firebaseapp.com",
+            databaseURL: "https://encuesta-promo-2026-default-rtdb.firebaseio.com",
+            projectId: "encuesta-promo-2026",
+            storageBucket: "encuesta-promo-2026.firebasestorage.app",
+            messagingSenderId: "730146105606",
+            appId: "1:730146105606:web:12ae2927b73ebd5ffc5687"
+        };
+
+        // Inicializar Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // Contraseña de admin
+        const ADMIN_PASSWORD = 'Promo2026!Admin#Secure';
+        
+        // Variables globales
+        window.currentQuestion = '';
+        window.options = [];
+        window.votes = {};
+        window.hasVoted = false;
+        window.selectedOption = null;
+        window.userVotedOption = null;
+        window.isAdminMode = false;
+        window.database = database;
+
+        // Inicializar datos por defecto si no existen
+        async function initializeDefaultData() {
+            const pollRef = ref(database, 'poll');
+            const snapshot = await get(pollRef);
+            
+            if (!snapshot.exists()) {
+                const defaultData = {
+                    question: '¿Cuál será el nombre de nuestra Promo 2026?',
+                    options: [
+                        'Generación Futuro',
+                        'Promo Innovación',
+                        'Legado 2026',
+                        'Pioneros del Mañana'
+                    ],
+                    votes: {
+                        'Generación Futuro': 0,
+                        'Promo Innovación': 0,
+                        'Legado 2026': 0,
+                        'Pioneros del Mañana': 0
+                    }
+                };
+                await set(pollRef, defaultData);
+            }
+        }
+
+        // Cargar datos desde Firebase
+        function loadDataFromFirebase() {
+            const pollRef = ref(database, 'poll');
+            
+            onValue(pollRef, (snapshot) => {
+                const data = snapshot.val();
+                if (data) {
+                    window.currentQuestion = data.question || '';
+                    window.options = data.options || [];
+                    window.votes = data.votes || {};
+                    
+                    if (window.isAdminMode) {
+                        renderAdminPanel();
+                    } else {
+                        renderVoteArea();
+                    }
+                }
+                document.getElementById('loadingIndicator').style.display = 'none';
+                document.getElementById('voteContent').style.display = 'block';
+            });
+        }
+
+        // Guardar datos en Firebase
+        async function saveDataToFirebase() {
+            const pollRef = ref(database, 'poll');
+            await set(pollRef, {
+                question: window.currentQuestion,
+                options: window.options,
+                votes: window.votes
+            });
+        }
+
+        // Toggle Admin
+        window.toggleAdmin = function() {
+            if (window.isAdminMode) {
+                window.isAdminMode = false;
+                document.getElementById('adminPanel').style.display = 'none';
+                document.getElementById('voteArea').style.display = 'block';
+                document.getElementById('loginBox').style.display = 'none';
+                document.getElementById('btnAdmin').classList.remove('active');
+                document.getElementById('adminText').textContent = '🔒 Admin';
+            } else {
+                document.getElementById('loginBox').style.display = 'block';
+                document.getElementById('voteArea').style.display = 'none';
